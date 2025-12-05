@@ -1,0 +1,244 @@
+/* Estilos básicos */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --background-color: #f5f6fa;
+    --text-color: #2c3e50;
+    --border-color: #dcdde1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 95%;
+}
+
+/* Secciones */
+.section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Formularios */
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+button {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Fórmulas */
+.formula-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.formula-container p {
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* Matrices */
+.matrix {
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+.matrix pre {
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+/* Gráficos: layout adaptativo con grid */
+#plots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+    margin: 30px 0;
+}
+
+/* Tarjeta genérica para cada plot */
+.plot-card,
+#residualsPlot,
+#fittedPlot,
+#qqPlot,
+#residualsHist {
+    min-height: 360px;
+    background-color: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 0;
+    width: 100%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* Contenedor interno para múltiples scatter plots (X vs Y) */
+#xScatterPlots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+/* Galería de imágenes para los scatterplots (miniaturas) */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    align-items: start;
+    width: 100%;
+    align-content: start;
+    padding-bottom: 6px;
+}
+
+.gallery-item {
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    display: block;
+    padding: 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 140px;
+    display: block;
+    object-fit: contain;
+}
+
+/* Make the last gallery item larger */
+.gallery-item--large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+.gallery-item--large img {
+    height: 320px;
+}
+
+@media (max-width: 700px) {
+    .gallery-item--large {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+    .gallery-item--large img {
+        height: 180px;
+    }
+}
+
+/* Resumen */
+.summary-grid {
+    display: grid;
+    grid-template-rows: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.summary-item {
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+
+.summary-item h4 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+.theme-switch{
+	display: none;
+}
+
+/* Responsivo */
+@media (max-width: 1200px) {
+    #plots {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        width: 100%;
+    }
+    
+    .section {
+        padding: 15px;
+    }
+    
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    #residualsPlot,
+    #fittedPlot,
+    #qqPlot {
+        width: 100%;
+    }
+}

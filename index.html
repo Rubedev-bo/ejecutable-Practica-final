@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regresión Lineal Múltiple OLS - Análisis Detallado</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button id="themeSwitch" class="theme-switch">Cambiar Tema</button>
+    <div class="container">
+        <header>
+            <h1>Análisis de Regresión Lineal Múltiple</h1>
+        </header>
+
+        <section id="data-input" class="section">
+            <h2>Entrada de Datos</h2>
+            <div class="input-group">
+                <label for="fileInput">Cargar Archivo CSV:</label>
+                <input type="file" id="fileInput" accept=".csv">
+            </div>
+            <div class="input-group">
+                <button id="previewBtn">Mostrar vista previa</button>
+                <button id="statsBtn">Mostrar estadísticas descriptivas</button>
+                <select id="imputeSelect">
+                    <option value="drop">Eliminar filas faltantes</option>
+                    <option value="mean">Imputar por media</option>
+                </select>
+                <button id="imputeBtn">Aplicar limpieza</button>
+            </div>
+            <div id="previewContainer" class="input-group"></div>
+            <div class="input-group">
+                <label for="yName">Variable Dependiente (Y):</label>
+                <input type="text" id="yName" placeholder="Ejemplo: precio">
+            </div>
+            <div class="input-group">
+                <label for="xNames">Variables Independientes (X):</label>
+                <input type="text" id="xNames" placeholder="Ejemplo: metros,habitaciones,antiguedad">
+            </div>
+            <button id="runAnalysis">Ejecutar Análisis</button>
+        </section>
+
+        <section id="formulas" class="section">
+            <h2>Fórmulas OLS</h2>
+            <div id="formulasContent"></div>
+        </section>
+
+        <section id="matrices" class="section">
+            <h2>Matrices</h2>
+            <div id="matricesContent"></div>
+        </section>
+        <h2>Gráficos</h2>
+        <section id="plots" class="section">
+            
+            <div id="residualsPlot"></div>
+            <div id="fittedPlot"></div>
+            <div id="qqPlot"></div>
+            <div id="residualsHist"></div>
+            <div id="xScatterPlots"></div>
+        </section>
+
+        <section id="results" class="section">
+            <h2>Resultados del Análisis</h2>
+            <div id="coefficientsTable"></div>
+            <div id="modelSummary"></div>
+        </section>
+    </div>
+
+    <!-- Primero cargamos las dependencias -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jstat/1.9.6/jstat.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    
+    <!-- Luego cargamos nuestros scripts -->
+    <script src="DataHandler.js"></script>
+    <script src="OLSRegression.js"></script>
+    <script src="ResultsDisplay.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
